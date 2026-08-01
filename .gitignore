@@ -1,0 +1,5 @@
+# Runtime / machine-local state — nothing here should be committed.
+# The config itself (init.lua, lua/, lazy-lock.json, lazyvim.json) IS tracked.
+*.log
+spell/
+.netrwhist
