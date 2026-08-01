@@ -22,10 +22,11 @@ map("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit window" })
 map("n", "<leader>Q", "<cmd>qa!<cr>", { desc = "Quit all (force)" })
 
 map("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Explorer" })
-map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" })
-map("n", "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Live grep" })
-map("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Buffers" })
-map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "Help tags" })
+-- Find keymaps use LazyVim's default snacks.picker (keeps grep on fg, help on fh).
+map("n", "<leader>ff", function() Snacks.picker.files() end, { desc = "Find files" })
+map("n", "<leader>fg", function() Snacks.picker.grep() end, { desc = "Live grep" })
+map("n", "<leader>fb", function() Snacks.picker.buffers() end, { desc = "Buffers" })
+map("n", "<leader>fh", function() Snacks.picker.help() end, { desc = "Help tags" })
 
 map("n", "<leader>gs", "<cmd>Git<cr>", { desc = "Git status (fugitive)" })
 map("n", "<leader>gd", "<cmd>Gvdiffsplit<cr>", { desc = "Git diff split" })
