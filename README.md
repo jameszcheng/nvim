@@ -19,10 +19,18 @@ setup. To update plugins later: `:Lazy sync` (then commit the changed lock).
 ## Requirements
 
 - Neovim >= 0.9 (built on 0.11)
-- `git`, a C compiler (`gcc`/`cc`), `make`
+- `git`, a C compiler (`gcc`/`cc`), `make`, `node` (npm)
 - `ripgrep` (`rg`) for search
+- A **`tree-sitter` CLI** — nvim-treesitter's `main` branch needs it to build
+  parsers. On a modern machine mason auto-installs it on first launch (nothing
+  to do). On **glibc <= 2.35** boxes (Ubuntu 22.04 / WSL) the auto-installed
+  binary fails — see the gotcha below.
 - A Nerd Font in your terminal for icons
 - Optional: `fzf`, `fd`, `lazygit` (lazygit powers `<leader>gg`)
+
+**On a typical modern machine, just clone + launch — everything (including
+treesitter parsers) installs automatically.** The gotcha below only applies to
+old-glibc Linux.
 
 ## What's customized
 
