@@ -30,6 +30,36 @@ map("n", "<leader>fh", function() Snacks.picker.help() end, { desc = "Help tags"
 
 map("n", "<leader>gs", "<cmd>Git<cr>", { desc = "Git status (fugitive)" })
 map("n", "<leader>gd", "<cmd>Gvdiffsplit<cr>", { desc = "Git diff split" })
+-- Diffview against the repo's default branch (origin/HEAD, e.g. origin/main...HEAD
+-- in this repo), so it shows this branch's changes by default. Falls back to
+-- plain :DiffviewOpen (working tree vs index) when not in a git repo or when
+-- no default branch can be detected.
+local function diffview_open_default()
+  local function git(args)
+    local out = vim.fn.systemlist(vim.list_extend({ "git" }, args))
+    return vim.v.shell_error == 0 and out[1] or nil
+  end
+  local base = git({ "symbolic-ref", "--short", "refs/remotes/origin/HEAD" })
+  if base then
+    base = base:gsub("^origin/", "")
+    base = "origin/" .. base
+  else
+    for _, candidate in ipairs({ "main", "master" }) do
+      if git({ "show-ref", "--verify", "--quiet", "refs/heads/" .. candidate }) ~= nil then
+        base = candidate
+        break
+      end
+    end
+  end
+  if base then
+    vim.cmd("DiffviewOpen " .. base .. "...HEAD")
+  else
+    vim.cmd("DiffviewOpen")
+  end
+end
+map("n", "<leader>go", diffview_open_default, { desc = "Diffview open (vs default branch)" })
+map("n", "<leader>gc", "<cmd>DiffviewClose<cr>", { desc = "Diffview close" })
+map("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Diffview file history (current file)" })
 
 map("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<cr>", { desc = "Prev diagnostic" })
 map("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<cr>", { desc = "Next diagnostic" })

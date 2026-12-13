@@ -3,4 +3,12 @@
 return {
   -- Fugitive for :Git / :Gvdiffsplit (keymaps live in config/keymaps.lua).
   { "tpope/vim-fugitive" },
+  -- Diffview for :DiffviewOpen / :DiffviewFileHistory (keymaps in config/keymaps.lua).
+  {
+    "sindrets/diffview.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {
+      enhanced_diff_hl = true,
+    },
+  },
 }
